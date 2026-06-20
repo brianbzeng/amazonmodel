@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+
+# Raw dataset and local extraction artifacts
+Amazon Review Data/
+
+# Older pre-paper suspicion runs
+suspicion_outputs/
+suspicion_outputs_200k/
+suspicion_outputs_200k_paper/*.csv
+suspicion_outputs_500k_paper/*.csv
+!suspicion_outputs_500k_paper/top_suspicion_explanations.csv
+
+# Local notebooks / editor noise
+.ipynb_checkpoints/
