@@ -2,16 +2,20 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .mypy_cache/
+.env
+.DS_Store
 
 # Raw dataset and local extraction artifacts
 Amazon Review Data/
+*.jsonl
+*.jsonl.gz
+*.sqlite
+*.db
 
-# Older pre-paper suspicion runs
-suspicion_outputs/
-suspicion_outputs_200k/
-suspicion_outputs_200k_paper/*.csv
-suspicion_outputs_500k_paper/*.csv
-!suspicion_outputs_500k_paper/top_suspicion_explanations.csv
+# Generated experiment outputs
+llm_outputs*/
+suspicion_outputs*/
+model_outputs*/
 
 # Local notebooks / editor noise
 .ipynb_checkpoints/

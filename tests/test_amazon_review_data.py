@@ -73,6 +73,29 @@ class TestAmazonReviewData(unittest.TestCase):
             self.assertEqual(df.loc[0, "reviewText"], "")
             self.assertEqual(df.loc[0, "summary"], "")
 
+    def test_load_review_dataframe_normalizes_2023_column_names(self):
+        with TemporaryDirectory() as tmpdir:
+            path = Path(tmpdir) / "records.jsonl"
+            with path.open("w", encoding="utf-8") as handle:
+                handle.write(
+                    json.dumps(
+                        {
+                            "text": "This worked well on my dry skin for two weeks.",
+                            "title": "Actually useful",
+                            "rating": 4.0,
+                            "helpful_vote": 3,
+                        }
+                    )
+                    + "\n"
+                )
+
+            df = load_review_dataframe(path, sample_size=1)
+
+            self.assertEqual(df.loc[0, "reviewText"], "This worked well on my dry skin for two weeks.")
+            self.assertEqual(df.loc[0, "summary"], "Actually useful")
+            self.assertEqual(df.loc[0, "overall"], 4.0)
+            self.assertEqual(df.loc[0, "helpful"], 3)
+
 
 if __name__ == "__main__":
     unittest.main()

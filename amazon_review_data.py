@@ -221,11 +221,15 @@ def load_review_dataframe(
     df = pd.DataFrame.from_records(records)
     if not df.empty:
         if "reviewText" not in df.columns:
-            df["reviewText"] = ""
+            df["reviewText"] = df["text"].fillna("") if "text" in df.columns else ""
         else:
             df["reviewText"] = df["reviewText"].fillna("")
         if "summary" not in df.columns:
-            df["summary"] = ""
+            df["summary"] = df["title"].fillna("") if "title" in df.columns else ""
         else:
             df["summary"] = df["summary"].fillna("")
+        if "overall" not in df.columns and "rating" in df.columns:
+            df["overall"] = df["rating"]
+        if "helpful" not in df.columns and "helpful_vote" in df.columns:
+            df["helpful"] = df["helpful_vote"]
     return df
